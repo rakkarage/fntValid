@@ -1,6 +1,6 @@
 # fntValid — agent notes
 
-Static BMFont metric validator: plain HTML/CSS/classic JS, no framework, no `package.json`, no build or test runner. `index.html` is the only entrypoint; `app.js` is the app logic (~1260 lines), `guide.js` is an opt-in explainer overlay, `Font/` holds sample `.fnt` + `.png` pairs (and `Font/Final/` has finalized outputs).
+Static BMFont metric validator: plain HTML/CSS/classic JS, no framework, no `package.json`, no build or test runner. `index.html` is the only entrypoint; `app.js` is the app logic (~1260 lines), `guide.js`/`guide.css` are the Guide overlay, `Font/` holds sample `.fnt` + `.png` pairs (and `Font/Final/` has finalized outputs).
 
 ## Run / verify
 
@@ -24,4 +24,4 @@ Static BMFont metric validator: plain HTML/CSS/classic JS, no framework, no `pac
 
 ## Demo paths
 
-- Demo buttons (`demo1`–`demo11` in `index.html`) map one-to-one to `loadDemo("Font/…")` calls in `app.js`; every target must exist in `Font/`. Each `.fnt` must declare a `page file=` matching an existing PNG: `loadDemo`/parse derives the atlas path from that field, so a stale name silently breaks the atlas and pixel-based checks while the hint still says "Loaded demo…". AutoFix `.fnt` files are generated on demand from the UI and are intentionally not committed. When adding/renaming demos, verify the button label, `loadDemo` path, and `page file=` declaration together.
+- Demo buttons (`demo1`–`demo11` in `index.html`) map one-to-one to `loadDemo("Font/…")` calls in `app.js`; every target must exist in `Font/`. Each `.fnt` must declare a `page file=` matching an existing PNG: `loadDemo`/parse derives the atlas path from that field, so a stale name silently breaks the atlas and pixel-based checks while the hint still says "Loaded demo…". When adding/renaming demos, verify the button label, `loadDemo` path, `app.js` handler, and the `.fnt` `page file=` declaration together.

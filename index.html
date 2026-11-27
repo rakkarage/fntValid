@@ -12,8 +12,8 @@
 	<script>
 		try {
 			const saved = localStorage.getItem("theme");
-			if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
-		} catch (e) { }
+			document.documentElement.dataset.theme = (saved === "light" || saved === "dark") ? saved : "dark";
+		} catch (e) { document.documentElement.dataset.theme = "dark"; }
 	</script>
 	<link rel="stylesheet" href="styles.css">
 	<link rel="stylesheet" href="guide.css">
@@ -169,17 +169,17 @@
 					<h2 id="hDemos" style="font-size:.72rem">Demos</h2>
 				</div>
 				<div class="btns" style="margin-top:0" role="group" aria-labelledby="hDemos">
-					<button id="demo1">Super12</button>
-					<button id="demo2">Super12Fix</button>
-					<button id="demo3">Super12Orig</button>
-					<button id="demo4">Super12Regen</button>
-					<button id="demo5">Venice16</button>
-					<button id="demo6">Venice16Fix</button>
-					<button id="demo7">Venice64Orig</button>
-					<button id="demo8">Venice16Regen</button>
-					<button id="demo9">Alagard16</button>
-					<button id="demo10">Cairo16</button>
-					<button id="demo11">lsans-15</button>
+					<button id="demo11" title="LibGDX sample font; standard/reference baseline">lsans-15</button>
+					<button id="demo9" title="Created with Gofnt and a dafont.com font">Alagard16</button>
+					<button id="demo10" title="Created with Gofnt and a dafont.com font">Cairo16</button>
+					<button id="demo3" title="Older broken version with better textures">Super12Orig</button>
+					<button id="demo1" title="Current broken sample">Super12</button>
+					<button id="demo2" title="Current broken sample with &ldquo;fixed&rdquo; textures; click Auto-fix to finish">Super12Fix</button>
+					<button id="demo4" title="Regenerated sample with Gofnt">Super12Regen</button>
+					<button id="demo7" title="Older broken version with better textures">Venice64Orig</button>
+					<button id="demo5" title="Current broken sample">Venice16</button>
+					<button id="demo6" title="Current broken sample with &ldquo;fixed&rdquo; textures; click Auto-fix to finish">Venice16Fix</button>
+					<button id="demo8" title="Regenerated sample with Gofnt">Venice16Regen</button>
 				</div>
 			</article>
 		</aside>

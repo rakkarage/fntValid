@@ -170,6 +170,22 @@ function makeCanvasContext(canvasEl, width, height) {
 	return ctx;
 }
 
+/** @type {HTMLCanvasElement|null} */
+let checkerTile = null;
+/** Neutral checkerboard behind atlas/anatomy so white and black glyphs stay visible in both themes.
+ * @param {CanvasRenderingContext2D} ctx @param {number} w @param {number} h */
+function drawCheckerBg(ctx, w, h) {
+	if (!checkerTile) {
+		checkerTile = document.createElement("canvas");
+		checkerTile.width = 16; checkerTile.height = 16;
+		const p = /** @type {CanvasRenderingContext2D} */ (checkerTile.getContext("2d"));
+		p.fillStyle = "#8c8c8c"; p.fillRect(0, 0, 16, 16);
+		p.fillStyle = "#787878"; p.fillRect(0, 0, 8, 8); p.fillRect(8, 8, 8, 8);
+	}
+	ctx.fillStyle = /** @type {CanvasPattern} */ (ctx.createPattern(checkerTile, "repeat"));
+	ctx.fillRect(0, 0, w, h);
+}
+
 /**
  * The anatomy preview's frame, computed from every glyph so it is identical
  * for every selection. Using only the selected glyph made the canvas aspect
@@ -218,8 +234,7 @@ function drawGlyphAnatomy() {
 
 	const ctx = makeCanvasContext($canvas("anat"), W, H);
 
-	ctx.fillStyle = cssVar("--card");
-	ctx.fillRect(0, 0, W, H);
+	drawCheckerBg(ctx, W, H);
 
 	// faint advance x lineHeight box
 	ctx.fillStyle = "rgba(120,120,200,.12)";
@@ -312,8 +327,7 @@ function drawAtlasOverview() {
 	const ZOOM = 4;
 	const ctx = makeCanvasContext($canvas("atlas"), header.scaleW * ZOOM, header.scaleH * ZOOM);
 
-	ctx.fillStyle = cssVar("--card");
-	ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+	drawCheckerBg(ctx, ctx.canvas.width, ctx.canvas.height);
 	ctx.drawImage(atlasImage, 0, 0, header.scaleW * ZOOM, header.scaleH * ZOOM);
 
 	// yellow tint over failing glyphs

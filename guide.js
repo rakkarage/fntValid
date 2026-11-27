@@ -90,6 +90,28 @@
 		return `<div class="gd-mine"><b>Your font</b>${items.map(([k, v]) => `<span class="key">${k} <b>${v}</b></span>`).join("")}</div>`;
 	}
 
+	const uTab = () => `<p><b>How to use fntValid</b></p>
+		<ol class="gd-list">
+			<li><b>Load a font.</b> Drop a <code>.fnt</code> and its <code>.png</code> anywhere on the page, use <b>Open .fnt + .png…</b>, paste <code>.fnt</code> text, or pick a demo below. Demos use <code>fetch()</code>, so serve the repo over HTTP instead of opening <code>file://</code>.</li>
+			<li><b>Inspect a glyph.</b> Click the atlas or a glyph button. The Character view shows the glyph rect, baseline, line height, and advance; arrows nudge <code>yoffset</code>/<code>xoffset</code> (Shift ×10), Ctrl/Cmd+arrows change selection.</li>
+			<li><b>Read Checks.</b> Yellow checks explain what is off. Click a failing glyph chip to jump to it. Pixel checks need a readable atlas image, so load the <code>.png</code> with the <code>.fnt</code>.</li>
+			<li><b>Fix metrics.</b> Use <b>Auto-fix</b> for baseline/descender/gap/line-height cleanup, or edit Settings fields for manual nudges. Top/bottom gap inputs are one-shot Auto-fix commands.</li>
+			<li><b>Export.</b> Copy or download the regenerated <code>.fnt</code>. Char lines are normalized; unknown attributes, pages, and kerning are preserved.</li>
+		</ol>
+		<p><b>Demos</b></p>
+		<ul class="gd-list">
+			<li><b>lsans-15</b> — LibGDX sample font, useful as a standard/reference baseline.</li>
+			<li><b>Alagard16 / Cairo16</b> — created with <a href="https://github.com/rakkarage/Gofnt" target="_blank" rel="noopener noreferrer">Gofnt</a> and fonts from dafont.com.</li>
+			<li><b>Super12Orig</b> — older broken version with better textures.</li>
+			<li><b>Super12</b> — current broken sample.</li>
+			<li class="gd-hi"><b>Super12Fix</b> — current broken sample with &ldquo;fixed&rdquo; textures; click <b>Auto-fix</b> to finish the job.</li>
+			<li><b>Super12Regen</b> — regenerated sample with <a href="https://github.com/rakkarage/Gofnt" target="_blank" rel="noopener noreferrer">Gofnt</a>.</li>
+			<li><b>Venice64Orig</b> — older broken version with better textures.</li>
+			<li><b>Venice16</b> — current broken sample.</li>
+			<li class="gd-hi"><b>Venice16Fix</b> — current broken sample with &ldquo;fixed&rdquo; textures; click <b>Auto-fix</b> to finish the job.</li>
+			<li><b>Venice16Regen</b> — regenerated sample with <a href="https://github.com/rakkarage/Gofnt" target="_blank" rel="noopener noreferrer">Gofnt</a>.</li>
+		</ul>`;
+
 	const vTab = () => mine() + `<div class="gd-split">${vMain()}<ul class="gd-list">
 		<li><b>yoffset</b> counts down from the <i>top of the line</i> to the top of the glyph rect, not from the baseline. The rect should be the ink, with no blank rows (Trim handles padding).</li>
 		<li><b>Flat letters</b> (A–Z, 0–9, a–z without tails): <code>yoffset + height = base</code>. This is the one hard rule; it makes text sit level.</li>
@@ -144,9 +166,9 @@
 
 	//#region 🪟 Dialog
 	/** @type {Record<string, [string, () => string]>} */
-	const TABS = { v: ["Vertical", vTab], h: ["Horizontal", hTab], c: ["Check examples", cTab] };
+	const TABS = { u: ["How to use", uTab], v: ["Vertical", vTab], h: ["Horizontal", hTab], c: ["Check examples", cTab] };
 	/** @type {string} */
-	let cur = "v";
+	let cur = "u";
 	/** @type {HTMLDialogElement} */
 	let dlg;
 	/** @type {HTMLElement} */

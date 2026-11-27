@@ -109,6 +109,13 @@
 		white-space: nowrap
 	}
 
+	.gd-list .gd-hi {
+		padding: 4px 8px;
+		border-radius: 6px;
+		background: color-mix(in srgb, var(--y) 14%, transparent);
+		box-shadow: inset 3px 0 0 var(--y)
+	}
+
 	.gd-cards {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
