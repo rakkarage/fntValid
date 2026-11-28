@@ -79,6 +79,9 @@ const $canvas = id => /** @type {HTMLCanvasElement} */($(id));
 /** @type {(id:string) => HTMLTextAreaElement} */
 const $textarea = id => /** @type {HTMLTextAreaElement} */($(id));
 
+/** @type {(id:string) => HTMLSelectElement} */
+const $select = id => /** @type {HTMLSelectElement} */($(id));
+
 /** Like $, but for a CSS selector; the matched element is expected to exist.
  * @param {string} sel
  * @returns {HTMLElement}
@@ -121,10 +124,10 @@ function redrawAll() {
 
 function showEmptyState() {
 	const summary = $("sum");
-	summary.textContent = "No font loaded";
+	summary.textContent = "";
 	summary.className = "pill";
 
-	$("fname").textContent = "No font loaded";
+	$("fname").textContent = "";
 	$canvas("anat").setAttribute("aria-label", "Character anatomy preview. Load a font to see a glyph.");
 	$canvas("atlas").setAttribute("aria-label", "Font atlas overview. Load a font to see the atlas.");
 
@@ -900,6 +903,7 @@ function buildFntText() {
  */
 function parseFnt(text, basePath, skipImageLoad) {
 	clearFixLog();
+	$("hint").textContent = "";
 	/** @type {CharMap} */
 	const parsedGlyphs = {};
 	const h = { ...header };
@@ -1251,17 +1255,13 @@ async function loadDemo(path, displayName) {
 	}
 }
 
-$("demo1").onclick = () => loadDemo("Font/Super12.fnt", "Super12");
-$("demo2").onclick = () => loadDemo("Font/Super12Fix.fnt", "Super12Fix");
-$("demo3").onclick = () => loadDemo("Font/Super12Orig.fnt", "Super12Orig");
-$("demo4").onclick = () => loadDemo("Font/Super12Regen.fnt", "Super12Regen");
-$("demo5").onclick = () => loadDemo("Font/Venice16.fnt", "Venice16");
-$("demo6").onclick = () => loadDemo("Font/Venice16Fix.fnt", "Venice16Fix");
-$("demo7").onclick = () => loadDemo("Font/Venice64Orig.fnt", "Venice64Orig");
-$("demo8").onclick = () => loadDemo("Font/Venice16Regen.fnt", "Venice16Regen");
-$("demo9").onclick = () => loadDemo("Font/Alagard16.fnt", "Alagard16");
-$("demo10").onclick = () => loadDemo("Font/Cairo16.fnt", "Cairo16");
-$("demo11").onclick = () => loadDemo("Font/lsans-15.fnt", "lsans-15");
+const demos = $select("demos");
+demos.onchange = () => {
+	const option = demos.options[demos.selectedIndex];
+	if (!option.value) return;
+	loadDemo(option.value, option.text);
+	demos.value = "";
+};
 
 //#endregion
 

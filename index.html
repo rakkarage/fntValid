@@ -21,15 +21,56 @@
 
 <body>
 	<header class="topbar">
-		<div class="brand">
-			<div class="brand-mark">fnt<b>Valid</b></div>
-			<h1><span class="sr-only">fntValid — </span><span id="fname">No font loaded</span></h1>
-		</div>
-		<div class="topbar-actions">
-			<span class="pill" id="sum" role="status">No font loaded</span>
-			<button id="theme" aria-label="Toggle light or dark theme" title="Toggle light / dark theme">Theme</button>
+		<div class="topbar-row">
+			<div class="brand">
+				<div class="brand-mark">fnt<b>Valid</b></div>
+				<h1><span class="sr-only">fntValid — </span><span id="fname"></span></h1>
+				<select id="demos" aria-label="Load a demo font" title="Load a demo font">
+					<option value="">Choose a demo…</option>
+					<optgroup label="Reference">
+						<option value="Font/lsans-15.fnt">lsans-15</option>
+					</optgroup>
+					<optgroup label="Gofnt">
+						<option value="Font/Alagard16.fnt">Alagard16</option>
+						<option value="Font/Cairo16.fnt">Cairo16</option>
+					</optgroup>
+					<optgroup label="Super12">
+						<option value="Font/Super12Orig.fnt">Super12Orig</option>
+						<option value="Font/Super12.fnt">Super12</option>
+						<option value="Font/Super12Fix.fnt">Super12Fix</option>
+						<option value="Font/Super12Regen.fnt">Super12Regen</option>
+					</optgroup>
+					<optgroup label="Venice">
+						<option value="Font/Venice64Orig.fnt">Venice64Orig</option>
+						<option value="Font/Venice16.fnt">Venice16</option>
+						<option value="Font/Venice16Fix.fnt">Venice16Fix</option>
+						<option value="Font/Venice16Regen.fnt">Venice16Regen</option>
+					</optgroup>
+				</select>
+				<p class="mut topbar-status" id="hint" role="status"></p>
+			</div>
+			<div class="topbar-actions">
+				<span class="pill" id="sum" role="status"></span>
+				<button id="theme" aria-label="Toggle light or dark theme" title="Toggle light / dark theme">Theme</button>
+			</div>
 		</div>
 	</header>
+	<section class="filebar" aria-label="Font file">
+		<div class="filebar-main">
+			<textarea id="fnt" rows="2" spellcheck="false"
+				placeholder="Paste .fnt here, or drop .fnt + .png anywhere"
+				aria-label="BMFont .fnt text"></textarea>
+			<div class="btns filebar-btns">
+				<button id="open" class="pri">Open .fnt + .png…</button>
+				<input type="file" id="files" accept=".fnt,.txt,.png,image/png" multiple hidden
+					aria-label="Choose .fnt and .png files">
+				<button id="load">Load .fnt</button>
+				<button id="exp">Export</button>
+				<button id="cp">Copy</button>
+				<button id="dl">Download .fnt</button>
+			</div>
+		</div>
+	</section>
 
 	<main class="workspace">
 		<section class="column" aria-label="Visualization">
@@ -141,45 +182,6 @@
 				<div class="field-row">
 					<label>base <input type="number" id="ibase"></label>
 					<label>lineHeight <input type="number" id="ilh"></label>
-				</div>
-			</article>
-
-			<article class="card" id="filecard" aria-labelledby="hFontFile">
-				<div class="card-head">
-					<h2 id="hFontFile">Font file</h2>
-					<span class="sp"></span>
-					<span class="key">drop files anywhere</span>
-				</div>
-				<textarea id="fnt" rows="7" spellcheck="false" placeholder="Paste .fnt here"
-					aria-label="BMFont .fnt text"></textarea>
-				<div class="btns">
-					<button id="open" class="pri">Open .fnt + .png…</button>
-					<input type="file" id="files" accept=".fnt,.txt,.png,image/png" multiple hidden
-						aria-label="Choose .fnt and .png files">
-					<button id="load">Load .fnt</button>
-					<button id="exp">Export</button>
-					<button id="cp">Copy</button>
-					<button id="dl">Download .fnt</button>
-				</div>
-				<p class="mut" id="hint" role="status">Drop a .fnt and/or its .png anywhere on this page, or open both
-					together.
-				</p>
-				<hr>
-				<div class="card-head" style="margin-bottom:6px">
-					<h2 id="hDemos" style="font-size:.72rem">Demos</h2>
-				</div>
-				<div class="btns" style="margin-top:0" role="group" aria-labelledby="hDemos">
-					<button id="demo11" title="LibGDX sample font; standard/reference baseline">lsans-15</button>
-					<button id="demo9" title="Created with Gofnt and a dafont.com font">Alagard16</button>
-					<button id="demo10" title="Created with Gofnt and a dafont.com font">Cairo16</button>
-					<button id="demo3" title="Older broken version with better textures">Super12Orig</button>
-					<button id="demo1" title="Current broken sample">Super12</button>
-					<button id="demo2" title="Current broken sample with &ldquo;fixed&rdquo; textures; click Auto-fix to finish">Super12Fix</button>
-					<button id="demo4" title="Regenerated sample with Gofnt">Super12Regen</button>
-					<button id="demo7" title="Older broken version with better textures">Venice64Orig</button>
-					<button id="demo5" title="Current broken sample">Venice16</button>
-					<button id="demo6" title="Current broken sample with &ldquo;fixed&rdquo; textures; click Auto-fix to finish">Venice16Fix</button>
-					<button id="demo8" title="Regenerated sample with Gofnt">Venice16Regen</button>
 				</div>
 			</article>
 		</aside>

@@ -92,7 +92,7 @@
 
 	const uTab = () => `<p><b>How to use fntValid</b></p>
 		<ol class="gd-list">
-			<li><b>Load a font.</b> Drop a <code>.fnt</code> and its <code>.png</code> anywhere on the page, use <b>Open .fnt + .png…</b>, paste <code>.fnt</code> text, or pick a demo below. Demos use <code>fetch()</code>, so serve the repo over HTTP instead of opening <code>file://</code>.</li>
+			<li><b>Load a font.</b> Drop a <code>.fnt</code> and its <code>.png</code> anywhere on the page, use <b>Open .fnt + .png…</b>, paste <code>.fnt</code> text, or pick a demo from the header menu. Demos use <code>fetch()</code>, so serve the repo over HTTP instead of opening <code>file://</code>.</li>
 			<li><b>Inspect a glyph.</b> Click the atlas or a glyph button. The Character view shows the glyph rect, baseline, line height, and advance; arrows nudge <code>yoffset</code>/<code>xoffset</code> (Shift ×10), Ctrl/Cmd+arrows change selection.</li>
 			<li><b>Read Checks.</b> Yellow checks explain what is off. Click a failing glyph chip to jump to it. Pixel checks need a readable atlas image, so load the <code>.png</code> with the <code>.fnt</code>.</li>
 			<li><b>Fix metrics.</b> Use <b>Auto-fix</b> for baseline/descender/gap/line-height cleanup, or edit Settings fields for manual nudges. Top/bottom gap inputs are one-shot Auto-fix commands.</li>
@@ -195,7 +195,7 @@
 		btn.textContent = "Guide";
 		btn.title = "How a character should sit: infographics";
 		btn.setAttribute("aria-haspopup", "dialog");
-		bar.prepend(btn);
+		bar.appendChild(btn);
 
 		dlg = document.createElement("dialog");
 		dlg.id = "guide";
