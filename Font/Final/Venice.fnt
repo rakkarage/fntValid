@@ -1,6 +1,6 @@
-info face="VeniceClassic" size=16
+info face="VeniceClassic" size=19
 common lineHeight=19 base=15 scaleW=128 scaleH=128 pages=1
-page id=0 file="Venice16.png"
+page id=0 file="Venice.png"
 chars count=95
 char id=32  x=2   y=93  width=5  height=12 xoffset=0 yoffset=3  xadvance=5  page=0 chnl=0 letter="space"
 char id=33  x=9   y=93  width=4  height=12 xoffset=0 yoffset=3  xadvance=4  page=0 chnl=0 letter="!"

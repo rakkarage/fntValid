@@ -102,10 +102,11 @@
 		<ul class="gd-list">
 			<li><b>lsans-15</b> — LibGDX sample font, useful as a standard/reference baseline.</li>
 			<li><b>Alagard16 / Cairo16</b> — created with <a href="https://github.com/rakkarage/Gofnt" target="_blank" rel="noopener noreferrer">Gofnt</a> and fonts from dafont.com.</li>
-			<li><b>Super12Orig</b> — older broken version with better textures.</li>
-			<li><b>Super12</b> — current broken sample.</li>
+			<li><b>Super12Orig</b> — original artist textures (8-bit RGBA), with the old metrics and padded glyph rects.</li>
+			<li><b>Super12</b> — current broken sample: degraded 4-bit palette atlas and metric errors.</li>
 			<li class="gd-hi"><b>Super12Fix</b> — current broken sample with &ldquo;fixed&rdquo; textures; click <b>Auto-fix</b> to finish the job.</li>
-			<li><b>Super12Regen</b> — regenerated sample with <a href="https://github.com/rakkarage/Gofnt" target="_blank" rel="noopener noreferrer">Gofnt</a>.</li>
+			<li><b>Super12Black / Super12White</b> — finalized pair from the original textures. Black is distinct artist art with soft alpha; tinting white does not reproduce it. White corresponds to <code>Font/Final/SuperWhite.fnt</code>.</li>
+			<li><b>Super12Regen</b> — regenerated sample with <a href="https://github.com/rakkarage/Gofnt" target="_blank" rel="noopener noreferrer">Gofnt</a>; not needed for the finalized pair.</li>
 			<li><b>Venice64Orig</b> — older broken version with better textures.</li>
 			<li><b>Venice16</b> — current broken sample.</li>
 			<li class="gd-hi"><b>Venice16Fix</b> — current broken sample with &ldquo;fixed&rdquo; textures; click <b>Auto-fix</b> to finish the job.</li>
