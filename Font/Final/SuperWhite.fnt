@@ -1,4 +1,4 @@
-info face="SuperWhite" size=14
+info face="ST01R" size=14
 common lineHeight=14 base=12 scaleW=128 scaleH=128 pages=1
 page id=0 file="SuperWhite.png"
 chars count=95
