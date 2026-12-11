@@ -680,11 +680,18 @@ function autoFix() {
 	// Gofnt writes lineHeight from the TTF's ascent+descent, which can be shorter
 	// than the real ink when glyphs have swashes (Venice's Y/f/J hang below the
 	// declared descent). A negative bottom gap therefore isn't a target: baking
-	// it back in would leave "Past lineHeight" failing forever. Use the
-	// generator's own "tight line" rule instead — lineHeight = lowest ink.
-	const bottomGap = Math.max(0, rawBottomGap);
-	if (bottomGap !== rawBottomGap) {
-		log.push(`Bottom gap ${rawBottomGap} was negative; lineHeight will end at the lowest glyph.`);
+	// it back in would leave "Past lineHeight" failing forever. When the font
+	// already has top air, keep 1px of bottom clearance (the common case: a
+	// 15/20px design exported 1px short, touching bottom but not top). When
+	// there is no top air to balance, end at the lowest ink.
+	let bottomGap = Math.max(0, rawBottomGap);
+	if (rawBottomGap < 0) {
+		if (topGap > 0) {
+			bottomGap = 1;
+			log.push(`Bottom gap ${rawBottomGap} was negative; kept 1px bottom clearance (top has ${topGap}px air).`);
+		} else {
+			log.push(`Bottom gap ${rawBottomGap} was negative; lineHeight will end at the lowest glyph.`);
+		}
 	}
 	const codes = Object.keys(glyphs).map(Number);
 
@@ -776,7 +783,16 @@ function autoFix() {
 	// 4. Fit lineHeight (bottomGap >= 0, so the lowest ink always fits).
 	const oldLH = lineHeight;
 	const maxBottom = Math.max(...codes.map(bottomOf));
-	lineHeight = maxBottom + bottomGap;
+	const actualTopGap = Math.min(...codes.map(c => glyphs[c].yo));
+	let finalBottomGap = bottomGap;
+	// Touches bottom but not top, and the tight lineHeight lands 1px short of a
+	// round number (e.g. 14/19 instead of 15/20) — a common 1px-short export.
+	// Keep 1px bottom clearance instead of letting descenders touch the edge.
+	if (finalBottomGap === 0 && actualTopGap > 0 && maxBottom % 5 === 4) {
+		finalBottomGap = 1;
+		log.push(`Touches bottom but not top and lineHeight ${maxBottom} is 1px short of ${maxBottom + 1}; added 1px bottom clearance.`);
+	}
+	lineHeight = maxBottom + finalBottomGap;
 	if (lineHeight !== oldLH) log.push(`lineHeight ${oldLH} \u2192 ${lineHeight}.`);
 
 	// Keep the info "size" metadata in sync with the fixed metrics instead of
